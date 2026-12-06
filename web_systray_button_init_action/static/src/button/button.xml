@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates>
     <t t-name="web_systray_button_init_action.Button">
-        <div class="init_action_div" t-if="showHomeButton">
+        <div t-if="showHomeButton" class="init_action_div">
             <button
                 name="init_action"
                 class="btn btn-link"
