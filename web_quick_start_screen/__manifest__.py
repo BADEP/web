@@ -10,11 +10,11 @@
     "category": "web",
     "depends": ["web"],
     "data": [
+        "security/ir.access.csv",
         "security/security.xml",
         "views/quick_screen_action_view.xml",
         "views/quick_start_screen_views.xml",
         "views/res_users_views.xml",
-        "security/ir.access.csv",
     ],
     "demo": [
         "demo/quick_screen_action_demo_data.xml",

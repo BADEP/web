@@ -4,44 +4,39 @@
  * Copyright 2023 Taras Shabaranskyi
  * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
 
-import {Component, onWillUpdateProps, t, useProps} from "@odoo/owl";
+import {Component, computed, t, useProps} from "@odoo/owl";
 import {getWebIconData} from "@web_responsive/components/apps_menu_tools.esm";
 
 export class AppMenuItem extends Component {
-  static template = "web_responsive.AppMenuItem";
-  props = useProps({
-    app: t.object(),
-    href: t.string(),
-    currentApp: t.or([t.object(), t.literal(null)]).optional(),
-    onClick: t.function(),
-  });
+    props = useProps({
+        app: t.object(),
+        href: t.string(),
+        // NavBar passes null when no app is currently selected
+        currentApp: t.or([t.object(), t.literal(null)]).optional(),
+        onClick: t.function(),
+    });
+    webIconData = computed(() => getWebIconData(this.props.app));
 
-  setup() {
-    super.setup();
-    this.webIconData = getWebIconData(this.props.app);
-    onWillUpdateProps(this.onUpdateProps);
-  }
-
-  get isActive() {
-    const {currentApp} = this.props;
-    return currentApp && currentApp.id === this.props.app.id;
-  }
-
-  get className() {
-    const classItems = ["o-app-menu-item"];
-    if (this.isActive) {
-      classItems.push("active");
+    get isActive() {
+        const {currentApp} = this.props;
+        return currentApp && currentApp.id === this.props.app.id;
     }
-    return classItems.join(" ");
-  }
 
-  onUpdateProps(nextProps) {
-    this.webIconData = getWebIconData(nextProps.app);
-  }
-
-  onClick() {
-    if (typeof this.props.onClick === "function") {
-      this.props.onClick(this.props.app);
+    get className() {
+        const classItems = ["o-app-menu-item"];
+        if (this.isActive) {
+            classItems.push("active");
+        }
+        return classItems.join(" ");
     }
-  }
+
+    onClick() {
+        if (typeof this.props.onClick === "function") {
+            this.props.onClick(this.props.app);
+        }
+    }
 }
+
+Object.assign(AppMenuItem, {
+    template: "web_responsive.AppMenuItem",
+});

@@ -5,7 +5,7 @@
 {
     "name": "Web timeline",
     "summary": "Interactive visualization chart to show events in time",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.2",
     "development_status": "Production/Stable",
     "author": "ACSONE SA/NV, "
     "Tecnativa, "
@@ -39,7 +39,7 @@
             "/web_timeline/static/lib/vis-timeline/vis-timeline-graph2d.css",
         ],
         "web.assets_unit_tests": [
-            "web_timeline/static/tests/**/*",
+            "web_timeline/static/tests/**/*.test.js",
         ],
     },
 }

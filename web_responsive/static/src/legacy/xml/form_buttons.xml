@@ -11,30 +11,30 @@
 <templates id="form_view">
     <!-- Template for buttons that display only the icon in xs -->
     <t t-name="web_responsive.icon_button_create">
-        <i t-attf-class="fa fa-plus" title="New" />
+        <i class="oi oi-fw" data-icon="add" title="New" />
         <span class="d-none d-sm-inline ms-1">New</span>
     </t>
     <t t-name="web_responsive.icon_button_save">
-        <i t-attf-class="fa fa-check" title="Save" />
+        <i class="oi oi-fw" data-icon="check" title="Save" />
         <span class="d-none d-sm-inline ms-1">Save</span>
     </t>
     <t t-name="web_responsive.icon_button_discard">
-        <i t-attf-class="fa fa-undo" title="Discard" />
+        <i class="oi oi-fw" data-icon="undo" title="Discard" />
         <span class="d-none d-sm-inline ms-1">Discard</span>
     </t>
+
     <t
         t-name="web_responsive.FormView.Buttons"
         t-inherit="web.FormView.Buttons"
         t-inherit-mode="extension"
     >
-        <!-- Add responsive icons to buttons -->
         <xpath expr="//button[hasclass('o_form_button_create')]" position="replace">
             <button
-                t-if="this.canCreate"
                 type="button"
                 class="btn btn-outline-primary o_form_button_create"
                 data-hotkey="c"
                 t-on-click.stop="this.create"
+                t-if="this.canCreate"
                 t-att-data-available-offline="this.isNewButtonAvailableOffline"
             >
                 <t t-call="web_responsive.icon_button_create" />
@@ -42,12 +42,12 @@
         </xpath>
     </t>
 
+    <!-- Form view buttons when the form is opened in a dialog -->
     <t
         t-name="web_responsive.FormView.DialogButtons"
         t-inherit="web.FormView.DialogButtons"
         t-inherit-mode="extension"
     >
-        <!-- Change "Discard" button hotkey to "D" -->
         <xpath expr="//button[hasclass('o_form_button_save')]" position="replace">
             <button
                 t-if="this.model.root.isInEdition"
@@ -64,16 +64,13 @@
                 t-if="this.model.root.isInEdition"
                 type="button"
                 class="btn btn-secondary o_form_button_cancel"
-                data-hotkey="d"
+                data-hotkey="j"
                 t-on-click.stop="this.discard"
             >
                 <t t-call="web_responsive.icon_button_discard" />
             </button>
         </xpath>
-        <xpath
-            expr="//button[hasclass('o_form_button_create')]"
-            position="replace"
-        >
+        <xpath expr="//button[hasclass('o_form_button_create')]" position="replace">
             <button
                 t-if="!this.model.root.isInEdition and this.canCreate"
                 type="button"
@@ -100,13 +97,13 @@
         <!-- Add responsive icons to buttons -->
         <xpath expr="//button[hasclass('o-kanban-button-new')]" position="replace">
             <button
-                t-if="!this.env.inDialog and this.canCreate"
                 type="button"
                 t-att-disabled="this.isNewButtonDisabled"
                 class="btn btn-primary o-kanban-button-new"
                 accesskey="c"
                 t-on-click="() => this.createRecord()"
                 data-bounce-button=""
+                t-if="!this.env.inDialog and this.canCreate"
                 t-att-data-available-offline="this.isNewButtonAvailableOffline"
             >
                 <t t-call="web_responsive.icon_button_create" />
@@ -121,13 +118,13 @@
         <!-- Add responsive icons to buttons -->
         <xpath expr="//button[hasclass('o_list_button_add')]" position="replace">
             <button
-                t-if="!this.env.inDialog and !this.editedRecord and this.activeActions.create"
                 type="button"
                 class="btn btn-primary o_list_button_add"
-                t-att-data-available-offline="this.isNewButtonAvailableOffline"
                 data-hotkey="c"
                 t-on-click="this.onClickCreate"
                 data-bounce-button=""
+                t-if="!this.env.inDialog and !this.editedRecord and this.activeActions.create"
+                t-att-data-available-offline="this.isNewButtonAvailableOffline"
             >
                 <t t-call="web_responsive.icon_button_create" />
             </button>

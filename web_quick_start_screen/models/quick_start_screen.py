@@ -13,7 +13,7 @@ class QuicktStartScreen(models.Model):
     action_ids = fields.Many2many(comodel_name="quick.start.screen.action")
 
     @api.model
-    @api.ormcache("frozenset(self.env.user.group_ids.ids)")
+    @api.ormcache("frozenset(self.env.user._get_group_ids())")
     def _visible_action_ids(self):
         """Inspired on how menus visibility work in core"""
         screen_actions = self.action_ids.search([]).sudo()  # pylint: disable=no-search-all
@@ -60,11 +60,11 @@ class QuicktStartScreen(models.Model):
 
     def action_screen_actions(self):
         """Normally called from a server action"""
-        screen = self
-        if not screen:
-            screen = self.env.user.quick_start_screen_id
-        if not screen:
-            screen = self.browse(self.env.context.get("default_quick_start_screen_id"))
+        screen = (
+            self
+            or self.env.user.quick_start_screen_id
+            or self.browse(self.env.context.get("default_quick_start_screen_id"))
+        )
         action = screen._prepare_screen_action()
         visible_actions = set(screen.action_ids.ids) & screen._visible_action_ids()
         action["domain"] = [("id", "in", list(visible_actions))]

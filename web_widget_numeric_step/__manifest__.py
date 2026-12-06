@@ -10,10 +10,13 @@
     "license": "AGPL-3",
     "website": "https://github.com/OCA/web",
     "depends": ["web"],
-    "demo": ["demo/ir_cron.xml"],
+    "demo": ["demo/report_paperformat.xml"],
     "assets": {
         "web.assets_backend": [
             "web_widget_numeric_step/static/src/*",
+        ],
+        "web.assets_unit_tests": [
+            "web_widget_numeric_step/static/tests/**/*",
         ],
     },
     "maintainers": ["rafaelbn", "yajo"],

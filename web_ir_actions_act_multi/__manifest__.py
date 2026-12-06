@@ -13,10 +13,13 @@
     "author": "Modoolar, CorporateHub, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/web",
     "depends": ["web"],
-    "data": ["security/ir.access.csv"],
+    "demo": ["demo/ir_actions_act_multi_demo.xml"],
     "assets": {
         "web.assets_backend": [
             "web_ir_actions_act_multi/static/src/**/*.esm.js",
+        ],
+        "web.assets_tests": [
+            "web_ir_actions_act_multi/static/tests/**/*.esm.js",
         ],
     },
     "installable": True,

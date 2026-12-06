@@ -7,9 +7,15 @@
 <templates>
     <!-- Search bar -->
     <t t-name="web_responsive.AppsMenuCanonicalSearchBar">
-        <div class="search-container" t-att-class="{'has-results': this.state.hasResults}">
+        <div
+            class="search-container"
+            t-att-class="{'has-results': this.state.hasResults}"
+        >
             <div class="search-input">
-                <i class="fa fa-search search-icon fs-4 my-auto d-none d-sm-flex" />
+                <i
+                    class="oi search-icon fs-4 my-auto d-none d-sm-flex"
+                    data-icon="search"
+                />
                 <input
                     type="search"
                     t-ref="this.searchBarInputRef"
@@ -60,7 +66,9 @@
                     <hr class="w-100" />
                 </li>
                 <t t-foreach="this.state.subItems" t-as="menu" t-key="menu.id">
-                    <li t-attf-class="search-item {{this.highlighted(menu_index, true)}}">
+                    <li
+                        t-attf-class="search-item {{this.highlighted(menu_index, true)}}"
+                    >
                         <a
                             t-attf-class="search-item__link"
                             t-att-href="menu.path"

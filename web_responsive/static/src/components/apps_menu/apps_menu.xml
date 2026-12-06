@@ -17,7 +17,7 @@
         as the default one took physical place in the DOM -->
         <xpath expr="//Dropdown" position="replace">
             <t t-if="this.ui.isSmall">
-                <t t-call="web.NavBar.AppsMenu.Sidebar" />
+                <t t-call="web.NavBar.AppsMenu.Sidebar" apps="apps" />
             </t>
             <t t-else="" />
             <AppsMenu>
@@ -31,7 +31,7 @@
                     app="app"
                     currentApp="this.currentApp"
                     href="this.getMenuItemHref(app)"
-                    onClick="this.onNavBarDropdownItemSelection.bind(this)"
+                    onClick.bind="this.onNavBarDropdownItemSelection"
                 />
             </AppsMenu>
         </xpath>
@@ -46,7 +46,7 @@
                 data-hotkey="h"
                 t-on-click.stop="this.onMenuClick"
             >
-                <i class="oi oi-apps fs-4" />
+                <i class="oi fs-4" data-icon="apps" />
             </button>
             <div t-if="this.state.open" class="app-menu-container">
                 <t t-call-slot="search_bar" />
@@ -59,7 +59,7 @@
 
     <!-- Apps Menu Sidebar -->
     <t t-inherit="web.NavBar.AppsMenu.Sidebar" t-inherit-mode="extension">
-        <xpath expr="//i[@data-icon='menu']" position="replace">
+        <xpath expr="//i[hasclass('oi')][@data-icon='menu']" position="replace">
             <!-- Remove the burger menu icon -->
         </xpath>
 
@@ -85,7 +85,7 @@
                 class="o_mobile_menu_toggle o_nav_entry o-no-caret d-md-none border-0 pe-3"
                 t-on-click.prevent="this._openAppMenuSidebarMobile"
             >
-                <i class="oi oi-panel-right" />
+                <i class="oi" data-icon="dock_to_right" />
             </button>
         </xpath>
     </t>
