@@ -21,19 +21,23 @@ patch(FormController.prototype, {
 });
 
 patch(ListController.prototype, {
-    async duplicateRecords() {
-        await this.dialogService.add(ConfirmationDialog, {
-            title: _t("Duplicate"),
-            body: _t(
-                "Are you sure that you would like to duplicate the selected records?"
-            ),
-            confirm: () => {
-                super.duplicateRecords();
-            },
-            cancel: () => {
-                // `ConfirmationDialog` needs this prop to display the cancel
-                // button but we do nothing on cancel.
-            },
-        });
+    getStaticActionMenuItems() {
+        const items = super.getStaticActionMenuItems();
+        const duplicateRecords = items.duplicate.callback;
+        items.duplicate.callback = () =>
+            this.dialogService.add(ConfirmationDialog, {
+                title: _t("Duplicate"),
+                body: _t(
+                    "Are you sure that you would like to duplicate the selected records?"
+                ),
+                confirm: () => {
+                    duplicateRecords();
+                },
+                cancel: () => {
+                    // `ConfirmationDialog` needs this prop to display the cancel
+                    // button but we do nothing on cancel.
+                },
+            });
+        return items;
     },
 });
