@@ -9,7 +9,12 @@
                 href="#"
                 t-on-click="onClickInitAction"
             >
-                <i class="fa fa-lg fa-home" role="img" aria-label="Init Action" />
+                <i
+                    class="oi oi-fw"
+                    data-icon="home"
+                    role="img"
+                    aria-label="Init Action"
+                />
             </button>
         </div>
     </t>
